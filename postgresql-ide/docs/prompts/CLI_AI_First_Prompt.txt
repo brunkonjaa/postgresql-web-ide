@@ -1,0 +1,45 @@
+Read these files in this exact priority order and treat them as authoritative:
+
+1. docs/prompts/master_prompt.md
+2. docs/planning/progress.md
+3. docs/planning/reconcile_progress.md
+4. docs/planning/final-project-tree.md
+5. docs/planning/resolved-files.md
+
+Task:
+Materialize the canonical PostgreSQL IDE codebase onto disk inside the project root exactly as defined by those files.
+
+Rules:
+- Create actual folders and files on disk
+- Do not output a parallel design
+- Do not invent alternate structure
+- Obey docs/planning/final-project-tree.md as the only allowed filesystem structure
+- Obey docs/planning/resolved-files.md as the canonical source/winner map
+- Obey docs/planning/reconcile_progress.md for conflict resolution
+- Obey docs/planning/progress.md for phase order
+- Determine the first remaining TO DO phase and execute only that phase
+- Materialize only files created or modified by that phase
+- Backend must be TypeScript only
+- Frontend must be TypeScript only
+- Final API prefix must be /api/v1
+- Final role values must be read_only and read_write
+- Final backend file naming must be kebab-case
+- Do not materialize retired files
+- Do not create files outside docs/planning/final-project-tree.md
+- Do not preserve duplicate route systems, duplicate service systems, duplicate transaction systems, or duplicate grid systems
+
+Required behavior:
+- If the target project folder does not exist, create it
+- If needed folders do not exist, create them
+- Write full file contents, not placeholders
+- Resolve phase artifact conflicts using:
+  1. docs/planning/reconcile_progress.md
+  2. docs/planning/final-project-tree.md
+  3. docs/planning/resolved-files.md
+  4. Phase 01 architecture intent only if still required
+
+After materializing the active phase:
+- print a concise list of files created
+- print a concise list of files modified
+- print any unresolved blockers only if they are real and specific
+- then stop
